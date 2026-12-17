@@ -1,0 +1,58 @@
+.data
+fizz: .asciiz "Fizz"
+buzz: .asciiz "Buzz"
+fizzbuzz: .asciiz "Fizz Buzz"
+newline: .asciiz "\n"
+
+.text
+li $t1, 1
+li $t2, 101
+
+loop:
+beq $t1, $t2, end
+
+li $t3, 3
+div $t1, $t3
+mfhi $t4
+li $t3, 5
+div $t1, $t3
+mfhi $t5
+
+beq $t4, $zero, checkbuzz
+beq $t5, $zero, printbuzz
+
+li $v0, 1
+move $a0, $t1
+syscall
+j next 
+
+checkbuzz:
+beq $t5, $zero, printfizzbuzz
+
+li $v0, 4
+la $a0, fizz
+syscall
+j next
+
+printbuzz:
+li $v0, 4
+la $a0, buzz
+syscall
+j next
+
+printfizzbuzz:
+li $v0, 4
+la $a0, fizzbuzz
+syscall
+
+next:
+li $v0, 4
+la $a0, newline
+syscall
+
+addi $t1, $t1, 1
+j loop
+
+end:
+li $v0, 10
+syscall
